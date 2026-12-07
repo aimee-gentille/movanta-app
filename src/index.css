@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-ink font-sans antialiased; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-sun; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl font-semibold text-[15px] transition active:scale-[.98] whitespace-nowrap; }
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-600 shadow-[0_6px_16px_rgba(21,87,224,.28)]; }
+  .btn-sun { @apply btn bg-sun text-navy hover:bg-sun-600; }
+  .btn-ghost { @apply btn border border-line bg-white text-ink hover:bg-canvas; }
+  .btn-outline-light { @apply btn border border-white/30 text-white hover:bg-white/10; }
+  .card { @apply bg-white rounded-2xl border border-line shadow-card; }
+  .input { @apply w-full h-12 rounded-xl border border-line bg-white px-4 text-base outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10; }
+  .label { @apply block text-sm font-semibold text-ink mb-1.5; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold; }
+  .section { @apply px-5 sm:px-8 py-20 sm:py-28; }
+  .container-x { @apply mx-auto max-w-7xl; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-sm font-semibold text-brand; }
+  .h2 { @apply text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.05]; }
+}
+
+/* Leaflet map tweaks */
+.leaflet-container { font-family: inherit; background: #e9eef6; }
+.mv-pin { background: none; border: 0; }
+.leaflet-control-attribution { font-size: 10px; }
+@keyframes ping2 { 0% { transform: scale(1); opacity: .6 } 100% { transform: scale(2.6); opacity: 0 } }
